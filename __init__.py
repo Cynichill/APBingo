@@ -1,7 +1,7 @@
 from typing import List, Dict, Any
 
 from BaseClasses import Region, Item, ItemClassification, Entrance, Tutorial, MultiWorld, Location
-from worlds.AutoWorld import World
+from worlds.AutoWorld import World, WebWorld
 from worlds.LauncherComponents import Component, components, Type, launch_subprocess
 from .Items import BingoItem, item_data_table, item_table
 from .Locations import BingoLocation, location_data_table, location_table
@@ -10,9 +10,17 @@ from .Regions import region_data_table
 from .Rules import get_bingo_rule, special_rules, can_goal
 import random
 
+
+class APBingoWeb(WebWorld):
+    theme = "partyTime"
+    game_info_languages= ["en"]
+    tutorials=[]
+
+
 class BingoWorld(World):
     """Randomized Bingo!"""
 
+    web = APBingoWeb()
     game = "APBingo"
     options: BingoOptions
     options_dataclass = BingoOptions
